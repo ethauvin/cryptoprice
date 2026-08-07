@@ -74,7 +74,7 @@ public class CryptoPriceBuild extends Project {
         repositories = List.of(MAVEN_LOCAL, MAVEN_CENTRAL, RIFE2_RELEASES);
 
         final var kotlin = version(2, 4, 10);
-        final var junit = version(6, 0, 3);
+        final var junit = version(6, 1, 2);
         scope(compile)
                 .include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin))
                 .include(dependency("org.json", "json", "20260719"))
