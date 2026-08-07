@@ -79,7 +79,7 @@ public class CryptoPriceBuild extends Project {
                 .include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin))
                 .include(dependency("org.json", "json", "20260719"))
                 .include(dependency("com.squareup.okhttp3", "okhttp-jvm",
-                        version(5, 3, 2)));
+                        version(5, 4, 0)));
         scope(provided)
                 .include(dependency("com.github.spotbugs", "spotbugs-annotations",
                         version(4, 9, 8)));
