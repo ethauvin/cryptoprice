@@ -57,7 +57,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
 
 @ExtendWith(LoggingExtension::class)
-class CryptoPriceTests {
+class CryptoPriceTest {
     companion object {
         @RegisterExtension
         @JvmField

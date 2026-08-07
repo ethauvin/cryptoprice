@@ -36,7 +36,7 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import org.junit.jupiter.api.Test
 
-class CryptoExceptionTests {
+class CryptoExceptionTest {
     @Test
     fun `Constructor with all parameters`() {
         val statusCode = 404
