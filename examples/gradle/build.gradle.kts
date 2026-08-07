@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("application")
-    id("com.github.ben-manes.versions") version "0.53.0"
-    kotlin("jvm") version "2.3.20"
+    id("io.github.ben-manes.versions") version "0.59.0"
+    kotlin("jvm") version "2.4.10"
 }
 
 defaultTasks(ApplicationPlugin.TASK_RUN_NAME)
@@ -16,7 +16,7 @@ repositories {
 
 dependencies {
     implementation("net.thauvin.erik:cryptoprice:1.0.3-SNAPSHOT")
-    implementation("org.json:json:20240303")
+    implementation("org.json:json:20260522")
 }
 
 application {
