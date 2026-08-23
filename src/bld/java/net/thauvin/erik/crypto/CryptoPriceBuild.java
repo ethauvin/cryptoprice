@@ -89,7 +89,7 @@ public class CryptoPriceBuild extends Project {
                 .include(dependency("com.willowtreeapps.assertk", "assertk-jvm",
                         version(0, 28, 1)))
                 .include(dependency("nl.jqno.equalsverifier", "equalsverifier",
-                        version(4, 5)))
+                        version(4, 5, 2)))
                 .include(dependency("org.jetbrains.kotlin", "kotlin-reflect", kotlin))
                 .include(dependency("org.jetbrains.kotlin", "kotlin-test-junit5", kotlin))
                 .include(dependency("org.junit.jupiter", "junit-jupiter", junit))
