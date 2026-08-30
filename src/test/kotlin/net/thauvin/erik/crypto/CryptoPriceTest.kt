@@ -47,7 +47,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.junit.jupiter.api.extension.RegisterExtension
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
-import rife.bld.extension.testing.LoggingExtension
+import rife.bld.testing.LoggingExtension
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.*
