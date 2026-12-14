@@ -77,7 +77,7 @@ public class CryptoPriceBuild extends Project {
         final var junit = version(6, 1, 3);
         scope(compile)
                 .include(dependency("org.jetbrains.kotlin", "kotlin-stdlib", kotlin))
-                .include(dependency("org.json", "json", "20260814"))
+                .include(dependency("org.json", "json", "20261213"))
                 .include(dependency("com.squareup.okhttp3", "okhttp-jvm",
                         version(5, 5, 1)));
         scope(provided)
