@@ -40,7 +40,7 @@ class CryptoExceptionTest {
     @Test
     fun `Constructor with all parameters`() {
         val statusCode = 404
-        val id = "testId"
+        val id = GrpcStatus.UNKNOWN
         val message = "Test error message"
         val cause = RuntimeException("Root cause")
 
@@ -53,22 +53,8 @@ class CryptoExceptionTest {
     }
 
     @Test
-    fun `Constructor with empty id`() {
-        val emptyId = ""
-        val message = "Test error message with empty id"
-        val cause = RuntimeException("Cause for empty id")
-
-        val exception = CryptoException(id = emptyId, message = message, cause = cause)
-
-        assertThat(exception.statusCode).isEqualTo(CryptoException.NO_STATUS)
-        assertThat(exception.id).isEqualTo(emptyId)
-        assertThat(exception.message).isEqualTo(message)
-        assertThat(exception.cause).isEqualTo(cause)
-    }
-
-    @Test
     fun `Constructor with empty message`() {
-        val id = "testIdEmptyMessage"
+        val id = GrpcStatus.INTERNAL
         val emptyMessage = ""
         val cause = IllegalStateException("Cause for empty message")
 
@@ -83,7 +69,7 @@ class CryptoExceptionTest {
     @Test
     fun `Constructor with null cause`() {
         val statusCode = 500
-        val id = "testIdWithStatusNoCause"
+        val id = GrpcStatus.OUT_OF_RANGE
         val message = "Test error message, with status, no cause"
 
         val exception = CryptoException(statusCode = statusCode, id = id, message = message)
@@ -96,7 +82,7 @@ class CryptoExceptionTest {
 
     @Test
     fun `Constructor without cause`() {
-        val id = "testIdNoStatusNoCause"
+        val id = GrpcStatus.ABORTED
         val message = "Test error message, no status, no cause"
 
         val exception = CryptoException(id = id, message = message)
@@ -109,7 +95,7 @@ class CryptoExceptionTest {
 
     @Test
     fun `Constructor without status`() {
-        val id = "testIdNoStatus"
+        val id = GrpcStatus.INVALID_ARGUMENT
         val message = "Test error message without status"
         val cause = IllegalArgumentException("Another cause")
 

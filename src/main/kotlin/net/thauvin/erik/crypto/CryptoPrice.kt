@@ -88,13 +88,13 @@ data class CryptoPrice(val base: String, val currency: String, val amount: BigDe
                 )
             } catch (e: NumberFormatException) {
                 throw CryptoException(
-                    id = "convert_error",
+                    id = GrpcStatus.INTERNAL,
                     message = "Could not convert amount to number.",
                     cause = e
                 )
             } catch (e: JSONException) {
                 throw CryptoException(
-                    id = "parse_error",
+                    id = GrpcStatus.INTERNAL,
                     message = "Could not parse price data.",
                     cause = e
                 )
@@ -140,24 +140,23 @@ data class CryptoPrice(val base: String, val currency: String, val amount: BigDe
                     return body
                 }
 
-                if (json.has("errors")) {
-                    val data = json.getJSONArray("errors").getJSONObject(0)
+                if (json.has("code") && json.has("message")) {
                     throw CryptoException(
                         response.code,
-                        data.optString("id", "unknown_error"),
-                        data.optString("message", "Unknown error.")
+                        GrpcStatus.fromCode(json.optInt("code", GrpcStatus.UNKNOWN.code)),
+                        json.getString("message")
                     )
                 }
 
                 throw CryptoException(
                     response.code,
-                    json.optString("error", "unknown_error"),
-                    json.optString("message", "Unknown error.")
+                    GrpcStatus.fromCode(json.optInt("code", GrpcStatus.UNKNOWN.code)),
+                    json.optString("error", "Unknown error.")
                 )
             } catch (e: JSONException) {
                 throw CryptoException(
                     response.code,
-                    id = "parse_error",
+                    id = GrpcStatus.INTERNAL,
                     message = "Could not parse data.",
                     cause = e
                 )

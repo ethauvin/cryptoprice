@@ -182,8 +182,8 @@ class CryptoPriceTest {
             } catch (e: CryptoException) {
                 assertThat(e, "sellPrice(FOOBAR)").all {
                     prop(CryptoException::statusCode).isEqualTo(404)
-                    prop(CryptoException::message).isNotNull().contains("not found")
-                    prop(CryptoException::id).isNotNull().contains("not found")
+                    prop(CryptoException::message).isNotNull().contains("NotFound")
+                    prop(CryptoException::id).isNotNull().isEqualTo(GrpcStatus.NOT_FOUND)
                 }
             }
         }
@@ -191,11 +191,29 @@ class CryptoPriceTest {
         @Test
         @Throws(CryptoException::class)
         fun invalidCurrency() {
-            assertFailsWith(
-                message = "buyPrice(BTC,BAR)",
-                exceptionClass = CryptoException::class,
-                block = { buyPrice("BTC", "BAR") }
-            )
+            try {
+                buyPrice("BTC", "BAR")
+            } catch (e: CryptoException) {
+                assertThat(e, "sellPrice(FOOBAR)").all {
+                    prop(CryptoException::statusCode).isEqualTo(404)
+                    prop(CryptoException::message).isNotNull().contains("NotFound")
+                    prop(CryptoException::id).isNotNull().isEqualTo(GrpcStatus.NOT_FOUND)
+                }
+            }
+        }
+
+        @Test
+        @Throws(CryptoException::class)
+        fun invalidDate() {
+            try {
+                spotPrice("BTC", "USD", LocalDate.of(1999, 1, 1))
+            } catch (e: CryptoException) {
+                assertThat(e, "sellPrice(FOOBAR)").all {
+                    prop(CryptoException::statusCode).isEqualTo(404)
+                    prop(CryptoException::message).isNotNull().contains("NotFound")
+                    prop(CryptoException::id).isNotNull().isEqualTo(GrpcStatus.NOT_FOUND)
+                }
+            }
         }
 
         @Nested

@@ -46,7 +46,7 @@ import net.thauvin.erik.crypto.CryptoException.Companion.NO_STATUS
  */
 class CryptoException @JvmOverloads constructor(
     val statusCode: Int = NO_STATUS,
-    val id: String,
+    val id: GrpcStatus = GrpcStatus.UNKNOWN,
     message: String,
     cause: Throwable? = null
 ) : Exception(message, cause) {
