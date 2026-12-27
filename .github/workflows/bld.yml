@@ -39,7 +39,7 @@ jobs:
           path: |
             examples/bld/lib
             lib
-          key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib-${{ hashFiles('lib/bld/bld-wrapper.properties')
+          key: ${{ runner.os }}-bld-java${{ matrix.java-version }}-lib-${{ hashFiles('lib/bld/bld-wrapper.properties') }}
 
       - name: Compile and run examples [bld example]
         working-directory: examples/bld
