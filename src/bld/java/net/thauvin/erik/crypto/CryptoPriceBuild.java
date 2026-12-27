@@ -63,7 +63,7 @@ public class CryptoPriceBuild extends Project {
         pkg = "net.thauvin.erik.crypto";
         name = "CryptoPrice";
         archiveBaseName = "cryptoprice";
-        version = version(1, 0, 3, "SNAPSHOT");
+        version = version(1, 1, 0);
 
         mainClass = "net.thauvin.erik.crypto.CryptoPrice";
 

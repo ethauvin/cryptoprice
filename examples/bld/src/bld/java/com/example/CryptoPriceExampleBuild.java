@@ -25,7 +25,7 @@ public class CryptoPriceExampleBuild extends BaseProject {
         repositories = List.of(MAVEN_LOCAL, MAVEN_CENTRAL, CENTRAL_SNAPSHOTS);
 
         scope(compile)
-                .include(dependency("net.thauvin.erik", "cryptoprice", version(1, 0, 3, "SNAPSHOT")))
+                .include(dependency("net.thauvin.erik", "cryptoprice", version(1, 1, 0)))
                 .include(dependency("org.json", "json", "20261213"));
     }
 

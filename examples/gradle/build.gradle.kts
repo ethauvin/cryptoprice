@@ -15,8 +15,8 @@ repositories {
 }
 
 dependencies {
-    implementation("net.thauvin.erik:cryptoprice:1.0.3-SNAPSHOT")
-    implementation("org.json:json:20260522")
+    implementation("net.thauvin.erik:cryptoprice:1.1.0")
+    implementation("org.json:json:20261213")
 }
 
 application {
